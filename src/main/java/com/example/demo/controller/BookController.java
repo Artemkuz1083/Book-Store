@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import java.util.List;
+import java.util.Set;
 
 @Controller
 @RequiredArgsConstructor
@@ -19,7 +20,8 @@ public class BookController {
     public String mainWindow(Model model){
         List<Book> books = bookService.getAllBooks();
         model.addAttribute("books", books);
-
+        Set<String> genres = bookService.getAllGenres();
+        model.addAttribute("genres", genres);
         return "main";
     }
 
@@ -27,6 +29,8 @@ public class BookController {
     public String books(Model model){
         List<Book> books = bookService.getAllBooks();
         model.addAttribute("books", books);
+        Set<String> genres = bookService.getAllGenres();
+        model.addAttribute("genres", genres);
         return "books";
     }
 
@@ -34,6 +38,18 @@ public class BookController {
     public String productInfo(@PathVariable Long id, Model model){
         Book book = bookService.getBookById(id);
         model.addAttribute("bookById", book);
+        Set<String> genres = bookService.getAllGenres();
+        model.addAttribute("genres", genres);
         return "book_info";
+    }
+
+    @GetMapping("/genre/{genre}")
+    public String productInfo(@PathVariable String genre, Model model){
+        List<Book> books = bookService.getBookByGenre(genre);
+        model.addAttribute("genre", genre);
+        model.addAttribute("books", books);
+        Set<String> genres = bookService.getAllGenres();
+        model.addAttribute("genres", genres);
+        return "genre";
     }
 }

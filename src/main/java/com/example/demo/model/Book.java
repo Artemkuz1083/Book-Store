@@ -10,9 +10,10 @@ import lombok.Data;
 @Entity
 public class Book {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private  Long id;
     private  String title;
     private  String annotation;
     private  int price;
+    private String author;
+    private String genre;
 }

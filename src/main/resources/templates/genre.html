@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Genre</title>
+    <!-- Подключаем Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--Подключаем Bootstrap для иконок-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    <!-- Подключаем Bootstrap JS (опционально, если нужны интерактивные компоненты) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="container mt-5">
+<!--NavBar-->
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-3">
+    <div class="container-fluid">
+        <!--Логотип-->
+        <a class="navbar-brand" href="/">Book Store</a>
+        <!--Кнопка для свертывания навигации на маленьких экранах-->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <!--Items navbar-->
+        <div class="collapse navbar-collapse" id="navbarScroll">
+            <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+                <!--Catalog-->
+                <li class="nav-item">
+                    <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom" aria-controls="offcanvasBottom">Catalog</button>
+                </li>
+
+                <!--Cart-->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        Cart
+                        <i class="bi bi-basket3"></i>
+                    </a>
+                </li>
+                <!--My books-->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        My books
+                        <i class="bi bi-book"></i>
+                    </a>
+                </li>
+                <!--Profile-->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        Profile
+                        <i class="bi bi-person"></i>
+                    </a>
+                </li>
+            </ul>
+            <!--Форма для поиска по сайту-->
+            <form class="d-flex">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<h1 th:text="${genre}" class="text-center"></h1>
+
+<!--OffCanvas-->
+<div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel" style="height: 400px;">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasBottomLabel">Жанры</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+    </div>
+    <div class="offcanvas-body" style="overflow:auto;">
+        <div class="row row-cols-1 row-cols-md-3 g-4" th:if="${genres != null}">
+            <div class="col" th:each="genre : ${genres}">
+                <a class="link-dark" th:href="@{/genre/{genre}(genre=${genre})}" th:text="${genre}"></a>
+            </div>
+        </div>
+        <div th:if="${genres == null}">
+            <span>Нет жанров</span>
+        </div>
+    </div>
+</div>
+
+
+<!--Карточки-->
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" th:each="book : ${books}">
+        <div class="card">
+            <div class="card-body">
+                <img src="https://placeholder.apptor.studio/200/200/RAND.png" class="card-img-top" alt="...">
+                <h5 class="card-title">
+                    <a th:href="@{/book/{id}(id=${book.id})}" th:text="${book.title}" class="text-decoration-none text-dark">Название карточки</a>
+                </h5>
+                <p class="card-text" th:text="${book.annotation}">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                <p class="card-text"><b><small th:text="${'Цена: ' + book.price}">price</small></b></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
